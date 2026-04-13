@@ -1,38 +1,37 @@
 # OPENCHUT OpenCode TUI Plugin
 
-A project-local OpenCode TUI plugin that replaces the home-screen `OPENCODE` banner with `OPENCHUT`.
+A TUI plugin that replaces the OpenCode home screen banner with "OPENCHUT".
 
-## Structure
+## Install
 
-```
-oc-openchut/
-├── package.json       # npm package with ./tui export
-├── tsconfig.json      # TypeScript config
-└── src/
-    └── index.tsx      # TUI plugin entrypoint
+```bash
+opencode plugin add oc-openchut
 ```
 
-## How It Works
-
-- Uses the documented `home_logo` slot via `api.slots.register()`.
-- Host renders the slot with `mode="replace"`, so this plugin's logo replaces the default.
-
-## Usage
-
-This repo is configured as a local plugin in `~/.config/opencode/tui.json`:
+Or add to your `opencode.json`:
 
 ```json
 {
-  "plugin": [
-    ["/home/razobeckett/Developer/personal/oc-openchut", { "enabled": true }]
-  ]
+  "plugin": ["oc-openchut"]
 }
 ```
 
-When OpenCode starts, it will load the plugin from this directory and replace the home-screen banner.
+## Features
 
-## Verification
+- Replaces the home screen `OPENCODE` logo with `OPENCHUT` ASCII art
+- Pink color scheme for a distinctive look
+- Uses the official `home_logo` slot API
 
-1. Run OpenCode from any project.
-2. Land on the home screen.
-3. Confirm the `OPENCODE` logo is replaced by `OPENCHUT` ASCII art.
+## Development
+
+```bash
+bun install
+bun run fmt        # format
+bun run fmt:check  # check formatting
+```
+
+## Publish
+
+```bash
+npm publish --access public
+```
